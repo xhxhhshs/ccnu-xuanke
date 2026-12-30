@@ -421,7 +421,7 @@
     <p class="welcome-sub">云端已就绪 · 请选择你的下一站</p>
     <div class="welcome-actions">
       <button class="w-btn w-btn-no" onclick="enterSimulator()">还没有</button>
-      <a class="w-btn w-btn-yes" href="http://101.37.67.218:5670/" rel="noopener noreferrer">准备好了 ✦</a>
+      <a class="w-btn w-btn-yes" href="./world.html">准备好了 ✦</a>
     </div>
     <div>
       <button class="welcome-support-btn" onclick="openSupportModal()">♥ 欢迎支持作者</button>
@@ -1405,6 +1405,20 @@ function renderAll() {
 }
 
 (function init() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('skipIntro') === '1') {
+      const ov = document.getElementById('welcomeOverlay');
+      if (ov) {
+        ov.style.transition = 'none';
+        ov.classList.add('hidden');
+        requestAnimationFrame(() => { ov.style.transition = ''; });
+      }
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, '', window.location.pathname);
+      }
+    }
+  } catch (e) {}
   loadState();
   const sw = document.getElementById('singleWeekSelect');
   for (let w = 1; w <= 17; w++) {
